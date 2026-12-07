@@ -1,0 +1,8 @@
+# Your own hours: made by the clock when it first runs, never shared.
+/hours.json
+/hours.*.json
+/Exports/
+
+__pycache__/
+*.pyc
+.pytest_cache/
