@@ -7,6 +7,31 @@ side on the card. Built 12 November 2026; projects added 4 December 2026.
 
 ![A project's last seven days](preview-days.png)
 
+## Install
+**The quick way.** Paste this one line into PowerShell:
+
+    irm https://raw.githubusercontent.com/Imhasly/projecttrack/main/install.ps1 | iex
+
+It installs Git and Python 3.12 if they are missing, puts the clock in `Productivity Tools
+Suite\ProjectTrack` in your user folder, installs Pillow, which the clock draws with, and
+puts a **ProjectTrack** icon on the desktop. [`install.ps1`](install.ps1) is short; read it
+first if you like to know what a pasted command does.
+
+**With an AI agent** (Claude Code or similar). Point it at this repository and ask it to set
+ProjectTrack up. [`AGENTS.md`](AGENTS.md) gives it the steps, the checks and what to ask you
+first. It needs to be an agent that can run commands on your PC; a chat window alone cannot
+install anything.
+
+**By hand.** Install Python 3.12 (python.org) and Git, then fetch the clock and run its
+installer from that copy, which installs Pillow and makes the icon:
+
+    git clone https://github.com/Imhasly/projecttrack.git "$HOME\Productivity Tools Suite\ProjectTrack"
+    powershell -ExecutionPolicy Bypass -File "$HOME\Productivity Tools Suite\ProjectTrack\install.ps1"
+
+ProjectTrack runs on its own. It is also one of the Productivity Tools suite, whose launcher
+shows this clock's state: to install the whole suite, see
+https://github.com/Imhasly/productivity-tools.
+
 ## Use
 - **Open:** click its row in **Productivity tools**, or run `projecttrack.py` with
   `pythonw` (a desktop shortcut to that works too). It opens paused, showing the total so
@@ -68,9 +93,11 @@ side on the card. Built 12 November 2026; projects added 4 December 2026.
 - Opening it a second time brings the open clock to the front rather than starting another.
 - `clock.ico` is the icon for a shortcut, made by `face.icon()`.
 - Part of the Productivity Tools suite, whose launcher shows this clock's state; it also runs
-  on its own. To install the whole suite, or have an AI agent install it, see
-  https://github.com/Imhasly/productivity-tools (its `AGENTS.md` has the steps). On its own
-  the clock needs only Python 3.12 with Pillow. MIT licence: see `LICENSE`.
+  on its own, and then needs only Python 3.12 with Pillow. MIT licence: see `LICENSE`.
+- `install.ps1`: the one pasted line. It gets Git, Python and this folder if they are
+  missing, installs Pillow and makes the desktop icon. Run from this folder, it fetches
+  nothing and sets this copy up. `AGENTS.md`: the same install written as steps for an AI
+  agent.
 - Tests: `"..\VoiceTo\.venv\Scripts\python.exe" -m pytest tests`
 
 - Every day ever worked is kept in `hours.json` under each project's `"days"` (date ->
@@ -82,3 +109,5 @@ side on the card. Built 12 November 2026; projects added 4 December 2026.
 - The day view shows the last seven days only; older days are in `hours.json` and in an
   export, not on screen.
 - The export is every project and every day: no choosing a month or a single project.
+- `install.ps1` has been run on the PC the clock was built on, not yet on a clean one: there,
+  Git and Python were already present.
